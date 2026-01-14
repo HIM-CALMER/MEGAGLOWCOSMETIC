@@ -1,0 +1,355 @@
+/* ============================================
+   MEGAGLOW COSMETIC - RESPONSIVE STYLES
+   ============================================ */
+
+/* Tablets & Medium Devices */
+@media (max-width: 1024px) {
+    .navbar-container {
+        gap: 1rem;
+    }
+
+    .search-input {
+        font-size: 0.85rem;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .quick-view-body {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-drawer {
+        width: 350px;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+    :root {
+        --spacing-lg: 1.5rem;
+        --spacing-xl: 2rem;
+    }
+
+    /* Navigation */
+    .navbar-container {
+        gap: 0.75rem;
+    }
+
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+
+    .search-container {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .mega-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: 400px;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 60px var(--spacing-md);
+    }
+
+    .hero-content h2 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+
+    /* Product Grid */
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .product-info {
+        padding: 0.75rem;
+    }
+
+    .product-name {
+        font-size: 0.9rem;
+    }
+
+    .product-price {
+        font-size: 1.1rem;
+    }
+
+    /* Routine Builder */
+    .routine-goals {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .routine-card {
+        padding: 1rem;
+    }
+
+    .routine-card i {
+        font-size: 2rem;
+    }
+
+    /* Ingredient Library */
+    .ingredients-showcase {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 0.75rem;
+    }
+
+    /* Cart Drawer */
+    .cart-drawer {
+        width: 100%;
+        max-width: none;
+    }
+
+    /* Modals */
+    .modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .quick-view-body {
+        padding: 1rem;
+    }
+
+    .checkout-container {
+        padding: 1rem;
+    }
+
+    .checkout-step h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Forms */
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+        display: flex;
+    }
+
+    body {
+        padding-bottom: 70px;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.2rem; }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .navbar-container {
+        padding: 0.75rem 1rem;
+    }
+
+    .logo h1 {
+        font-size: 1rem;
+    }
+
+    .hero {
+        padding: 40px 1rem;
+    }
+
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .hero-content p {
+        font-size: 0.95rem;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    .product-card {
+        border-radius: 2px;
+    }
+
+    .product-info {
+        padding: 0.5rem;
+    }
+
+    .product-name {
+        font-size: 0.85rem;
+    }
+
+    .product-brand {
+        font-size: 0.75rem;
+    }
+
+    .product-price {
+        font-size: 0.95rem;
+    }
+
+    .product-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-view-btn, .add-btn {
+        padding: 8px;
+        font-size: 0.75rem;
+    }
+
+    .routine-goals {
+        grid-template-columns: 1fr;
+    }
+
+    .routine-card {
+        padding: 0.75rem;
+    }
+
+    .routine-card i {
+        font-size: 1.5rem;
+    }
+
+    .ingredients-showcase {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ingredient-btn {
+        padding: 0.75rem;
+    }
+
+    .ingredient-btn h4 {
+        font-size: 0.9rem;
+    }
+
+    .ingredient-btn p {
+        font-size: 0.75rem;
+    }
+
+    .category-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 0.75rem;
+    }
+
+    /* Cart Drawer */
+    .cart-item {
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .cart-item-image {
+        width: 60px;
+        height: 60px;
+    }
+
+    .cart-item-name {
+        font-size: 0.85rem;
+    }
+
+    .cart-item-qty {
+        font-size: 0.75rem;
+    }
+
+    .qty-btn {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Checkout */
+    .checkout-steps {
+        margin-bottom: 1.5rem;
+        font-size: 0.85rem;
+    }
+
+    .step span {
+        width: 36px;
+        height: 36px;
+        font-size: 0.85rem;
+    }
+
+    .step p {
+        font-size: 0.7rem;
+    }
+
+    form input, form select {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    /* Success Modal */
+    .success-content {
+        padding: 1.5rem 1rem;
+    }
+
+    .success-content i {
+        font-size: 3rem;
+    }
+
+    .success-actions {
+        gap: 0.75rem;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav-item {
+        padding: 8px;
+        gap: 2px;
+        font-size: 0.65rem;
+    }
+
+    .bottom-nav-item i {
+        font-size: 1.3rem;
+    }
+
+    /* Modal */
+    .modal-content {
+        border-radius: 8px;
+    }
+
+    .close-modal {
+        top: 12px;
+        right: 12px;
+        font-size: 1.3rem;
+    }
+}
+
+/* Extra Small Devices */
+@media (max-width: 360px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .routine-goals {
+        grid-template-columns: 1fr;
+    }
+
+    .ingredients-showcase {
+        grid-template-columns: 1fr;
+    }
+
+    .product-actions {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .quick-view-btn, .add-btn {
+        width: 100%;
+    }
+}

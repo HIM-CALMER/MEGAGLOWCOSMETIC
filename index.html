@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaGlow Cosmetic - Premium Skincare</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>✨ MegaGlow Cosmetic</h1>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="globalSearch" class="search-input" placeholder="Search products (e.g., Vitamin C, Glow...)">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="nav-icons">
+                <button class="icon-btn cart-toggle" id="cartToggle">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="icon-btn menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mega Menu -->
+        <div class="mega-menu" id="megaMenu">
+            <div class="mega-menu-content">
+                <a href="#cleansers" class="menu-item">Cleansers</a>
+                <a href="#treatments" class="menu-item">Targeted Treatments</a>
+                <a href="#hydration" class="menu-item">Hydration</a>
+                <a href="#spf" class="menu-item">SPF</a>
+                <a href="#bodycare" class="menu-item">Body Care</a>
+                <a href="#glowkits" class="menu-item">Glow Kits</a>
+                <a href="#routine" class="menu-item">Routine Builder</a>
+                <a href="#ingredients" class="menu-item">Ingredient Library</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Modern Radiance</h2>
+            <p>Discover premium skincare for the discerning beauty lover</p>
+            <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                Explore Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Global Search Results -->
+    <section id="searchResults" class="search-results hidden">
+        <div class="container">
+            <h2>Search Results</h2>
+            <div id="searchResultsGrid" class="product-grid"></div>
+        </div>
+    </section>
+
+    <!-- Routine Builder Section -->
+    <section id="routine" class="routine-builder">
+        <div class="container">
+            <h2>Build Your Perfect Routine</h2>
+            <p class="subtitle">Select your skin goal and we'll curate the perfect 3-step bundle for you</p>
+            
+            <div class="routine-goals">
+                <button class="routine-card" data-goal="anti-aging">
+                    <i class="fas fa-spa"></i>
+                    <h3>Anti-Aging</h3>
+                    <p>Fine lines & firmness</p>
+                </button>
+                <button class="routine-card" data-goal="radiance">
+                    <i class="fas fa-sun"></i>
+                    <h3>Radiance</h3>
+                    <p>Bright & glowing skin</p>
+                </button>
+                <button class="routine-card" data-goal="acne-clearing">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Acne-Clearing</h3>
+                    <p>Clear & balanced skin</p>
+                </button>
+                <button class="routine-card" data-goal="hydration">
+                    <i class="fas fa-droplet"></i>
+                    <h3>Hydration</h3>
+                    <p>Moisture & plumpness</p>
+                </button>
+            </div>
+            
+            <div id="routineBundle" class="routine-bundle hidden">
+                <h3>Your Curated Bundle</h3>
+                <div id="bundleProducts" class="product-grid"></div>
+                <div class="bundle-actions">
+                    <span class="bundle-price" id="bundlePrice"></span>
+                    <button class="btn btn-primary" id="addBundleBtn">Add Bundle to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Sections -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <!-- Cleansers -->
+            <div class="category-section" id="cleansers">
+                <h2>Cleansers</h2>
+                <div class="product-grid" id="cleanserGrid"></div>
+            </div>
+
+            <!-- Targeted Treatments -->
+            <div class="category-section" id="treatments">
+                <h2>Targeted Treatments</h2>
+                <div class="product-grid" id="treatmentGrid"></div>
+            </div>
+
+            <!-- Hydration -->
+            <div class="category-section" id="hydration-section">
+                <h2>Hydration</h2>
+                <div class="product-grid" id="hydrationGrid"></div>
+            </div>
+
+            <!-- SPF -->
+            <div class="category-section" id="spf">
+                <h2>SPF Protection</h2>
+                <div class="product-grid" id="spfGrid"></div>
+            </div>
+
+            <!-- Body Care -->
+            <div class="category-section" id="bodycare">
+                <h2>Body Care</h2>
+                <div class="product-grid" id="bodycareGrid"></div>
+            </div>
+
+            <!-- Glow Kits -->
+            <div class="category-section" id="glowkits">
+                <h2>Glow Kits & Sets</h2>
+                <div class="product-grid" id="glowkitsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredient Library -->
+    <section id="ingredients" class="ingredient-library">
+        <div class="container">
+            <h2>Ingredient Library</h2>
+            <p class="subtitle">Click on an ingredient to see all products containing it</p>
+            
+            <div class="ingredients-showcase" id="ingredientsShowcase"></div>
+            
+            <div id="ingredientResults" class="ingredient-results hidden">
+                <h3 id="ingredientTitle"></h3>
+                <p id="ingredientDescription"></p>
+                <div class="product-grid" id="ingredientProductsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-btn" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="cart-content" id="cartContent">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+
+        <div class="cart-summary">
+            <div class="savings-badge" id="savingsBadge" style="display: none;">
+                <i class="fas fa-tag"></i>
+                <span>Total Savings: <strong id="savingsAmount">£0.00</strong></span>
+            </div>
+
+            <div class="delivery-progress">
+                <p>Free Delivery on orders over £50</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="deliveryProgress"></div>
+                </div>
+                <span id="deliveryText">£0.00 away from free delivery</span>
+            </div>
+
+            <div class="cart-totals">
+                <div class="totals-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">£0.00</span>
+                </div>
+                <div class="totals-row">
+                    <span>Delivery:</span>
+                    <span id="deliveryCharge">£4.50</span>
+                </div>
+                <div class="totals-row total">
+                    <span>Total:</span>
+                    <span id="cartTotal">£0.00</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary full-width" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeQuickView"><i class="fas fa-times"></i></button>
+            <div class="quick-view-body" id="quickViewBody"></div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content checkout-modal">
+            <button class="close-modal" id="closeCheckout"><i class="fas fa-times"></i></button>
+            
+            <div class="checkout-container">
+                <!-- Step Indicator -->
+                <div class="checkout-steps">
+                    <div class="step active" data-step="1">
+                        <span>1</span>
+                        <p>Shipping</p>
+                    </div>
+                    <div class="step" data-step="2">
+                        <span>2</span>
+                        <p>Payment</p>
+                    </div>
+                    <div class="step" data-step="3">
+                        <span>3</span>
+                        <p>Review</p>
+                    </div>
+                </div>
+
+                <!-- Step 1: Shipping -->
+                <div class="checkout-step active" data-step="1">
+                    <h2>Shipping Address</h2>
+                    <form id="shippingForm">
+                        <input type="text" placeholder="Full Name" id="fullName" required>
+                        <input type="email" placeholder="Email Address" id="email" required>
+                        <input type="text" placeholder="Street Address" id="street" required>
+                        <div class="form-row">
+                            <input type="text" placeholder="City" id="city" required>
+                            <input type="text" placeholder="Postcode" id="postcode" required>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="checkout.nextStep()">
+                            Continue to Payment
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Payment -->
+                <div class="checkout-step" data-step="2">
+                    <h2>Payment Method</h2>
+                    <form id="paymentForm">
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="card" checked>
+                                <span>Credit / Debit Card</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="paypal">
+                                <span>PayPal</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="apple">
+                                <span>Apple Pay</span>
+                            </label>
+                        </div>
+
+                        <div id="cardDetails">
+                            <input type="text" placeholder="Cardholder Name" id="cardName" required>
+                            <input type="text" placeholder="Card Number" id="cardNumber" required>
+                            <div class="form-row">
+                                <input type="text" placeholder="MM/YY" id="cardExpiry" required>
+                                <input type="text" placeholder="CVC" id="cardCVC" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <button type="button" class="btn btn-secondary" onclick="checkout.prevStep()">
+                                Back
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="checkout.nextStep()">
+                                Review Order
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 3: Review -->
+                <div class="checkout-step" data-step="3">
+                    <h2>Review Your Order</h2>
+                    <div class="review-section">
+                        <h3>Items</h3>
+                        <div id="reviewItems" class="review-items"></div>
+                    </div>
+
+                    <div class="review-section">
+                        <h3>Shipping Address</h3>
+                        <div id="reviewShipping" class="review-text"></div>
+                    </div>
+
+                    <div class="review-section">
+                        <h3>Order Total</h3>
+                        <div class="review-total" id="reviewTotal"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <button type="button" class="btn btn-secondary" onclick="checkout.prevStep()">
+                            Back
+                        </button>
+                        <button type="button" class="btn btn-primary" id="completeOrderBtn" onclick="checkout.completeOrder()">
+                            Complete Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Screen Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-content">
+                <i class="fas fa-check-circle"></i>
+                <h2>Order Confirmed!</h2>
+                <p>Thank you for your purchase</p>
+                
+                <div class="success-details">
+                    <div class="detail-row">
+                        <span>Order ID:</span>
+                        <strong id="successOrderId"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Total:</span>
+                        <strong id="successTotal"></strong>
+                    </div>
+                </div>
+
+                <p class="success-message">A confirmation email has been sent to your inbox.</p>
+
+                <div class="success-actions">
+                    <button class="btn btn-primary" id="downloadReceiptBtn">
+                        <i class="fas fa-download"></i> Download Receipt
+                    </button>
+                    <button class="btn btn-secondary" onclick="location.reload()">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav" id="bottomNav">
+        <a href="#products" class="bottom-nav-item">
+            <i class="fas fa-shopping-bags"></i>
+            <span>Shop</span>
+        </a>
+        <a href="#routine" class="bottom-nav-item">
+            <i class="fas fa-wand-magic-sparkles"></i>
+            <span>Routine</span>
+        </a>
+        <a href="#ingredients" class="bottom-nav-item">
+            <i class="fas fa-flask"></i>
+            <span>Ingredients</span>
+        </a>
+        <button id="bottomCartBtn" class="bottom-nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Cart</span>
+        </button>
+    </nav>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
